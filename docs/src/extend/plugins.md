@@ -238,26 +238,24 @@ const plugin = {
 
 // assign configs here so we can reference `plugin`
 Object.assign(plugin.configs, {
-	recommended: [
-		{
-			plugins: {
-				example: plugin,
+	recommended: {
+		plugins: {
+			example: plugin,
+		},
+		rules: {
+			"example/dollar-sign": "error",
+		},
+		languageOptions: {
+			globals: {
+				myGlobal: "readonly",
 			},
-			rules: {
-				"example/dollar-sign": "error",
-			},
-			languageOptions: {
-				globals: {
-					myGlobal: "readonly",
-				},
-				parserOptions: {
-					ecmaFeatures: {
-						jsx: true,
-					},
+			parserOptions: {
+				ecmaFeatures: {
+					jsx: true,
 				},
 			},
 		},
-	],
+	},
 });
 
 // for ESM
@@ -316,26 +314,24 @@ const plugin = {
 // assign configs here so we can reference `plugin`
 Object.assign(plugin.configs, {
 	// flat config format
-	"flat/recommended": [
-		{
-			plugins: {
-				example: plugin,
+	"flat/recommended": {
+		plugins: {
+			example: plugin,
+		},
+		rules: {
+			"example/dollar-sign": "error",
+		},
+		languageOptions: {
+			globals: {
+				myGlobal: "readonly",
 			},
-			rules: {
-				"example/dollar-sign": "error",
-			},
-			languageOptions: {
-				globals: {
-					myGlobal: "readonly",
-				},
-				parserOptions: {
-					ecmaFeatures: {
-						jsx: true,
-					},
+			parserOptions: {
+				ecmaFeatures: {
+					jsx: true,
 				},
 			},
 		},
-	],
+	},
 
 	// eslintrc format
 	recommended: {
@@ -361,7 +357,7 @@ export default plugin;
 module.exports = plugin;
 ```
 
-With this approach, both configuration systems recognize `"recommended"`. The old config system uses the `recommended` key while the current config system uses the `flat/recommended` key. The `defineConfig()` helper first looks at the `recommended` key, and if that is not in the correct format, it looks for the `flat/recommended` key. This allows you an upgrade path if you'd later like to rename `flat/recommended` to `recommended` when you no longer need to support the old config system.
+With this approach, both configuration systems can coexist. The old config system uses the `recommended` key while the current config system uses the `flat/recommended` key. Users must explicitly choose which config to use based on their ESLint version.
 
 ## Testing a Plugin
 
